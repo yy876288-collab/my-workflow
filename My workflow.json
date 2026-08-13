@@ -1,0 +1,137 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "contact us",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "what is your name"
+            },
+            {
+              "fieldLabel": "gender",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "male"
+                  },
+                  {
+                    "option": "female"
+                  },
+                  {
+                    "option": "third gender"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "email-id",
+              "fieldType": "email"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "id",
+      "name": "On form submission",
+      "webhookId": "webhook-id"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['email-id'] }}",
+        "subject": "We have received ur email",
+        "message": "=HELLO , {{ $json['what is your name'] }} THANK YOU FOR CONTACTING US",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "webhook-id",
+      "name": "Send a message",
+      "webhookId": "webhook-id",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "id",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "email-id",
+        "subject": "details",
+        "message": "=Name:{{ $('On form submission').item.json['what is your name'] }}\nGender:{{ $('On form submission').item.json.gender }}\n\nemail-id:{{ $('On form submission').item.json['email-id'] }}\n\n",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "webhook -id",
+      "name": "details to owner",
+      "webhookId": "webhook -id",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "id",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "details to owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "b7430e32-94f1-4d3c-995d-689979df1898",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a009c9e2eec7becea0de4633dc08667c61587b8c17a625684f94b0d079334448"
+  },
+  "nodeGroups": [],
+  "id": "g5j8ibYnEoUy4wV3",
+  "tags": []
+}
